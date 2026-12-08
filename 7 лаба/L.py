@@ -1,7 +1,4 @@
-import sys
-
-rl = sys.stdin.buffer.readline
-n, m, k = map(int, rl().split())
+n, m, k = map(int, input().split())
 
 inf = -10**12
 z = []
@@ -14,13 +11,13 @@ for x in range(n + 1):
     z[x][x] = 0
 
 for i in range(1, m + 1):
-    u, v, w = map(int, rl().split())
+    u, v, w = map(int, input().split())
     if w > z[u][v]:
         z[u][v] = w
         z1[u][v] = v
         z2[u][v] = i
 
-a = list(map(int, rl().split()))
+a = list(map(int, input().split()))
 
 for mid in range(1, n + 1):
     zm = z[mid]
