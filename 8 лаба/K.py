@@ -1,29 +1,52 @@
-n = int(input())
-s = input() 
+t = input()
+p = input()
+n = len(t)
+m = len(p)
 
-t = s + ' ' + s[::-1]
-m = len(t)
+last = [-1] * 128
+pp = [0] * m
+for i in range(m):
+    c = ord(p[i])
+    if last[c] != -1:
+        pp[i] = i - last[c]
+    last[c] = i
 
-z = [0] * m
-l = 0
-r = -1
-
+pi = [0] * m
 for i in range(1, m):
-    if i <= r:
-        if z[i - l] < r - i + 1:
-            z[i] = z[i - l]
-        else:
-            z[i] = r - i + 1
+    j = pi[i - 1]
+    while j > 0:
+        vi = pp[i] if pp[i] <= j else 0
+        if vi == pp[j]:
+            break
+        j = pi[j - 1]
+    vi = pp[i] if pp[i] <= j else 0
+    if vi == pp[j]:
+        j += 1
+    pi[i] = j
 
-    while i + z[i] < m and t[z[i]] == t[i + z[i]]:
-        z[i] += 1
-
-    if i + z[i] - 1 > r:
-        l = i
-        r = i + z[i] - 1
+last = [-1] * 128
+pt = [0] * n
+for i in range(n):
+    c = ord(t[i])
+    if last[c] != -1:
+        pt[i] = i - last[c]
+    last[c] = i
 
 ans = []
-for i in range(1, n + 1):
-    ans.append(z[2 * n + 1 - i])
+j = 0
+for i in range(n):
+    while j > 0:
+        vi = pt[i] if pt[i] <= j else 0
+        if vi == pp[j]:
+            break
+        j = pi[j - 1]
+    vi = pt[i] if pt[i] <= j else 0
+    if vi == pp[j]:
+        j += 1
+    if j == m:
+        ans.append(i - m + 2)
+        j = pi[j - 1]
 
-print(*ans)
+print(len(ans))
+if ans:
+    print(*ans)

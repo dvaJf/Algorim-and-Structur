@@ -1,4 +1,4 @@
-s = input()
+s = input().strip()
 n = len(s)
 d = [0] * n
 l = 0
@@ -16,4 +16,8 @@ for i in range(n):
     if i + k - 1 > r:
         l = i - k + 1
         r = i + k - 1
-print(' '.join([str(2 * x - 1) for x in d]))
+
+ans = []
+for x in d:
+    ans.append(str(2 * x - 1))
+print(' '.join(ans))
